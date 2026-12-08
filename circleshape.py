@@ -21,5 +21,8 @@ class CircleShape(pygame.sprite.Sprite):
         pass
 
     def update(self, dt: float) -> None:
-        # must override
-        pass
+        # default update method moves the object according to its velocity
+        self.position += self.velocity * dt
+
+    def collides_with(self, other: "CircleShape") -> bool:
+        return self.position.distance_to(other.position) <= self.radius + other.radius
